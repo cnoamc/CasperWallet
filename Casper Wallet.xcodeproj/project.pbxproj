@@ -10,6 +10,38 @@
 		1FB876F22F2E5E0700A6ADDE /* Casper Wallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Casper Wallet.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		1FB877002F2E5E0900A6ADDE /* SolanaSwift */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/p2p-org/solana-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		1FB877012F2E5E0900A6ADDE /* BIP39 */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/anquii/BIP39";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1FB877022F2E5E0900A6ADDE /* SolanaSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1FB877002F2E5E0900A6ADDE /* SolanaSwift */;
+			productName = SolanaSwift;
+		};
+		1FB877032F2E5E0900A6ADDE /* BIP39 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1FB877012F2E5E0900A6ADDE /* BIP39 */;
+			productName = BIP39;
+		};
+/* End XCSwiftPackageProductDependency section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		1FB876F42F2E5E0700A6ADDE /* Casper Wallet */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -65,6 +97,8 @@
 			);
 			name = "Casper Wallet";
 			packageProductDependencies = (
+				1FB877022F2E5E0900A6ADDE /* SolanaSwift */,
+				1FB877032F2E5E0900A6ADDE /* BIP39 */,
 			);
 			productName = "Casper Wallet";
 			productReference = 1FB876F22F2E5E0700A6ADDE /* Casper Wallet.app */;
@@ -94,6 +128,10 @@
 			);
 			mainGroup = 1FB876E92F2E5E0700A6ADDE;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1FB877002F2E5E0900A6ADDE /* XCRemoteSwiftPackageReference "SolanaSwift" */,
+				1FB877012F2E5E0900A6ADDE /* XCRemoteSwiftPackageReference "BIP39" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1FB876F32F2E5E0700A6ADDE /* Products */;
 			projectDirPath = "";
@@ -260,6 +298,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock CherryWallet and confirm sends with Face ID";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -291,6 +330,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock CherryWallet and confirm sends with Face ID";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
