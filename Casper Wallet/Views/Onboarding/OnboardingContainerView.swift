@@ -14,6 +14,8 @@ struct OnboardingContainerView: View {
             switch viewModel.flow {
             case .welcome:
                 WelcomeView(viewModel: viewModel)
+            case .signInUp:
+                SignInUpView(viewModel: viewModel)
             case .createWallet:
                 CreateWalletView(viewModel: viewModel)
             case .backupMnemonic:

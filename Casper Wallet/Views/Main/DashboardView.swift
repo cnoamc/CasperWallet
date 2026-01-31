@@ -15,20 +15,50 @@ struct DashboardView: View {
             AppTheme.backgroundGradient.ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 24) {
-                    Text("Balance")
+                    Text("Total Balance")
                         .font(.headline)
                         .foregroundStyle(AppTheme.textSecondary)
-                    Text(walletVM.balanceSOL)
+                    Text(walletVM.balanceUSD)
                         .font(.system(size: 42, weight: .bold, design: .rounded))
                         .foregroundStyle(AppTheme.textPrimary)
-                    Text("SOL")
-                        .font(.title2.weight(.medium))
-                        .foregroundStyle(AppTheme.textTertiary)
                     if walletVM.isLoading {
                         ProgressView()
                             .tint(AppTheme.accentPurple)
                             .padding(.top, 8)
                     }
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Assets")
+                            .font(.headline)
+                            .foregroundStyle(AppTheme.textSecondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        ForEach(Array(walletVM.assets.enumerated()), id: \.offset) { _, asset in
+                            GlassCard {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(asset.symbol)
+                                            .font(.headline)
+                                            .foregroundStyle(AppTheme.textPrimary)
+                                        if let price = asset.priceUSD {
+                                            Text("$\(String(format: "%.2f", price))")
+                                                .font(.caption)
+                                                .foregroundStyle(AppTheme.textTertiary)
+                                        }
+                                    }
+                                    Spacer()
+                                    VStack(alignment: .trailing, spacing: 4) {
+                                        Text(asset.amount)
+                                            .font(.subheadline.weight(.medium))
+                                            .foregroundStyle(AppTheme.textPrimary)
+                                        Text(asset.valueUSD)
+                                            .font(.caption)
+                                            .foregroundStyle(AppTheme.textSecondary)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 24)
                     GlassCard {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Address")

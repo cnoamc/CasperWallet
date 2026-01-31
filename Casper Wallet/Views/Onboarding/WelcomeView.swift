@@ -26,24 +26,16 @@ struct WelcomeView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
                 Spacer()
-                VStack(spacing: 16) {
-                    Button(action: { viewModel.startCreateWallet() }) {
-                        Text("Create Wallet")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(AppTheme.accentPurple)
-                            .foregroundColor(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .buttonStyle(.plain)
-                    Button(action: { viewModel.startImportWallet() }) {
-                        Text("Import Wallet")
-                            .font(.headline)
-                            .foregroundStyle(AppTheme.accentPurple)
-                    }
-                    .buttonStyle(.plain)
+                Button(action: { viewModel.goToSignInUp() }) {
+                    Text("Get Started")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(AppTheme.accentPurple)
+                        .foregroundColor(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
+                .buttonStyle(.plain)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 48)
             }
